@@ -16,7 +16,7 @@ void sig_handler(int signum) {
 u64 get_time_ms(void) {
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
-    return (u64)ts.tv_sec * 1000 + (u64)ts.tv_nsec / 10000000;
+    return (u64)ts.tv_sec * 1000 + (u64)ts.tv_nsec / 1000000;
 }
 
 int main() {
@@ -39,9 +39,9 @@ int main() {
 
         now = get_time_ms();
 
-        if (now - 100 <= last) {
-            last = now;
+        if (now - 100 >= last) {
             reactor_tick();
+            last = now;
         }
 
         terminal_move(1, h);
