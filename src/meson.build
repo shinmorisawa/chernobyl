@@ -1,3 +1,6 @@
 srcs = files(
-  'main.c'
+  'main.c',
+  'terminal.c',
+  'input.c',
+  'ctrl.c',
 )
