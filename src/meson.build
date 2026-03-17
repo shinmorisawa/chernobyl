@@ -3,4 +3,6 @@ srcs = files(
   'terminal.c',
   'input.c',
   'ctrl.c',
+  'reactor.c',
+
 )

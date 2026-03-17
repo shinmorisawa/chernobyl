@@ -1,5 +1,6 @@
 #include "terminal.h"
 #include "input.h"
+#include "reactor.h"
 #include <unistd.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,6 +8,7 @@
 #include <signal.h>
 
 bool is_running = true;
+u64 tab = 0;
 
 void sig_handler(int signum) {
     (void)signum;
@@ -34,21 +36,24 @@ int main() {
     u64 now = get_time_ms();
     u64 last = now;
 
+    reactor_init();
+
     while (is_running) {
         update_input();
 
         now = get_time_ms();
 
         if (now - 100 >= last) {
-            reactor_tick();
+            f64 dt = (now - last) / 1000.0;
+            reactor_tick(dt);
             last = now;
         }
 
         terminal_move(1, h);
         printf("\r > %s_\033[K", input_get_cmdline());
+        terminal_move(0, 0);
+        reactor_render();
         terminal_flush();
-
-        usleep(1000);
     }
 
     return 0;
