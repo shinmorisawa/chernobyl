@@ -17,6 +17,7 @@ typedef struct Channel {
     f64 coolant_temp; // coolant temp
     f64 steam_quality; // 0.0 to 1.0 (all water -> all void)
     f64 rod_pos; // 0.0 to 1.0 (fully in -> fully out)
+    f64 target_rod_pos;
     f64 xenon; // xenon concentration
     f64 iodine; // same for iodine
 
@@ -31,4 +32,5 @@ typedef struct Reactor {
 
 void reactor_init(void);
 void reactor_tick(f64 dt);
+f64 reactor_flux(void);
 void reactor_render(void);

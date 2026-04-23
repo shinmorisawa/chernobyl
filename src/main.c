@@ -39,16 +39,16 @@ int main() {
     reactor_init();
 
     while (is_running) {
+        terminal_get_size(&w, &h);
         update_input();
 
         now = get_time_ms();
+        f64 dt = (now - last) / 1000.0;
+        reactor_tick(dt);
+        last = now;
 
-        if (now - 100 >= last) {
-            f64 dt = (now - last) / 1000.0;
-            reactor_tick(dt);
-            last = now;
-        }
-
+        terminal_move(1, h - 1);
+        printf("\r FLUX: %f\n", reactor_flux());
         terminal_move(1, h);
         printf("\r > %s_\033[K", input_get_cmdline());
         terminal_move(0, 0);

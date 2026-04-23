@@ -60,3 +60,33 @@ typedef struct Result {
 #define assert(x) ((void)0)
 #endif
 #endif
+
+#ifndef BASE_NO_HANDY_MACROS
+#    define max(x, y)           \
+        ({                      \
+            typeof(x) _x = (x); \
+            typeof(y) _y = (y); \
+            _x > _y ? _x : _y;  \
+        })
+#    define min(x, y)           \
+        ({                      \
+            typeof(x) _x = (x); \
+            typeof(y) _y = (y); \
+            _x < _y ? _x : _y;  \
+        })
+#    define base_abs(x)         \
+        ({                      \
+            typeof(x) _x = (x); \
+            _x < 0 ? -_x : _x;  \
+        })
+#    define clamp(x, lo, hi)   (min(max((x), (lo)), (hi)))
+#    define lerp(x, y, t)      ((x) + ((y) - (x)) * (t))
+#    define between(x, lo, hi) ((x) >= (lo) && (x) <= (hi))
+#    define array_len(array)   (sizeof(array) / sizeof((array)[0]))
+#    define swap(x, y)            \
+        ({                        \
+            typeof(x) _tmp = (x); \
+            x = (y);              \
+            y = _tmp;             \
+        })
+#endif

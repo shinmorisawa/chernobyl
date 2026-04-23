@@ -6,6 +6,7 @@
 #include <unistd.h>
 #include <stdio.h>
 #include <signal.h>
+#include <stdarg.h>
 
 struct termios orig_termios;
 static u16 width, height;
